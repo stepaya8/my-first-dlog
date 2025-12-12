@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ударник - Моя статистика</title>
+    <style>
+        body {
+            background: #def2fe;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            background: #87CEFA;
+            height: 100%;
+            border-radius: 10px;
+        }
+        .link {
+            display: block;
+            padding: 15px 20px;
+            background: #87CEFA;
+            border-radius: 8px;
+            text-decoration: none;
+            height: 30px;
+            color: black;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Моя статистика</h1>
+
+    <div class="stat-card">
+        <h2>Общая статистика</h2>
+        <p>Правильных ответов: {{ stats.general.total_correct }}/{{ stats.general.total_answers }}</p>
+        <p>Процент правильных: {{ stats.general.success_rate }}%</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ stats.general.success_rate }}%"></div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <h2>По типам упражнений</h2>
+        {% for ex_type, data in stats.by_type.items() %}
+        <div style="margin: 15px 0;">
+            <h3>{{ data.name }}</h3>
+            <p>{{ data.correct }}/{{ data.total }} ({{ data.success_rate }}%)</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ data.success_rate }}%"></div>
+            </div>
+        </div>
+        {% else %}
+        <p>Статистика по упражнениям пока отсутствует</p>
+        {% endfor %}
+    </div>
+
+    <a href="/index" class="link" align="center" style="display: inline-block; margin-top: 20px;">На главную</a>
+</body>
+</html>
